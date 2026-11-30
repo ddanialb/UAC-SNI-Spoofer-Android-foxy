@@ -6,14 +6,14 @@
 
 **Five tunnel engines in one bilingual Android app: Xray with one-tap auto config, Tor with WebTunnel bridges, UAC PoW (Psiphon over WARP), UAC Direct and Foxy (Firefox VPN).**
 
-[![Release](https://img.shields.io/github/v/release/Floxu1/UAC-SNI-Spoofer-Android?display_name=tag&sort=semver&label=version&style=flat-square&color=7c3aed)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Floxu1/UAC-SNI-Spoofer-Android/total?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases)
+[![Release](https://img.shields.io/github/v/release/ddanialb/UAC-SNI-Spoofer-Android-foxy?label=version&style=flat-square&color=7c3aed)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ddanialb/UAC-SNI-Spoofer-Android-foxy/total?style=flat-square)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-green?style=flat-square&logo=android&logoColor=white)
 ![targetSdk](https://img.shields.io/badge/targetSdk-35-blue?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-purple?style=flat-square&logo=kotlin)
-[![Stars](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/stargazers)
+[![Stars](https://img.shields.io/github/stars/ddanialb/UAC-SNI-Spoofer-Android-foxy?style=flat-square)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/stargazers)
 
-[فارسی](./README.md) · **English** · [Telegram](https://t.me/UacSniSpoofer) · [Windows version](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows)
+[فارسی](./README.md) · **English** · [Download](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest) · [Issues](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/issues)
 
 </div>
 
@@ -22,6 +22,7 @@
 ## Table of contents
 
 - [Overview](#overview)
+- [What's new in 1.0.0](#whats-new-in-100)
 - [What's new in 2.1.5](#whats-new-in-215)
 - [Engine 1 — Xray](#engine-1--xray)
 - [Engine 2 — Tor](#engine-2--tor)
@@ -43,11 +44,21 @@ UAC SNI Spoofer is an open-source Android client built on `VpnService` and nativ
 
 | | Engine 1 — `Xray` | Engine 2 — `Tor` | Engine 3 — `UAC PoW` | Engine 4 — `UAC Direct` | Engine 5 — `Foxy` |
 |---|---|---|---|---|---|
-| Core | `Xray` (VLESS / VMess / Trojan) | `Tor` + `WebTunnel` bridges | `Aether` (Rust, WARP MASQUE h2) + `Psiphon` | native `Xray`, no server | Mozilla's `Fastly` edges over HTTP/2 CONNECT |
+| Core | `Xray` (VLESS / VMess / Trojan) | `Tor` + `WebTunnel` bridges | `Aether` (Rust, WARP MASQUE h2) + `Psiphon` | `WireGuard` over an `HTTP/2` carrier (`libDirect`) | Mozilla's `Fastly` edges over HTTP/2 CONNECT |
 | Needs configs | No (one-tap Auto) — your own configs work too | No | No | No | A Firefox account |
-| Best for | Fastest everyday use | When other routes are blocked | Lines where configs keep dying | Sites that answer plain TLS | When every other route is closed |
+| Best for | Fastest everyday use | When other routes are blocked | Lines where configs keep dying | When ready-made configs fail and you want a zero-setup engine | When every other route is closed |
 
 The UI is fully Persian / English (RTL / LTR), built with `Jetpack Compose` + `Material 3`.
+
+## What's new in 1.0.0
+
+The same app under its own identity, so it installs next to the original UAC instead of replacing it:
+
+- **Separate package name:** `com.uacspoofer.foxy`, so it never takes over the original app.<br>
+- **New name and icon:** UAC Foxy, so the two are not mixed up in the launcher.<br>
+- **Separate signing key:** the two signatures differ, so side-by-side installs do not conflict.<br>
+- **`ACCESS_MOCK_LOCATION` removed.**<br>
+- **Update and support links** point at this repository; in-app update download and install work.
 
 ## What's new in 2.1.5
 
@@ -102,7 +113,14 @@ No configs needed: the native Rust core `Aether` raises a WARP leg over MASQUE (
 
 ## Engine 4 — UAC Direct
 
-No server and no config: traffic goes straight to the destination and the TLS tricks do the rest. Best for sites that answer a direct connection.
+No config and no account. The native `libDirect.so` core (Rust) raises a `WireGuard` session over an `HTTP/2` carrier and carries traffic inside it.
+
+- **HTTP/2 carrier:** the WireGuard session is framed inside an HTTP/2 stream, so on the wire it looks like ordinary web traffic.<br>
+- **Range scan and ranking:** IP ranges are scanned and ranked by latency, and the fastest route is picked.<br>
+- **Data verification:** the chosen route is tested with real payload before use, so a dead route is not selected.<br>
+- **Local SOCKS entry:** the core exposes a local SOCKS port and the tunnel connects to it.<br>
+- **Identity memory:** identity and scan history are kept under `files/direct-wireguard/`, so it does not start from zero every time.<br>
+- It has its own exit country, settings page and live path, like the two engines before it.
 
 ## Engine 5 — Foxy
 
@@ -112,6 +130,7 @@ Foxy tunnels over Mozilla's own VPN infrastructure. You sign in with a Firefox a
 - Edge attempts, `PING` keep-alive and auto reconnect.<br>
 - Upstream proxy, local `SOCKS` port, and tunnel or proxy mode.<br>
 - Exit country and city, the exit-`IP` dialog and the live path log.
+- It needs a **Firefox account**; engines 1 to 4 work without one.
 
 ## Speed & everyday features
 
@@ -127,7 +146,7 @@ Foxy tunnels over Mozilla's own VPN infrastructure. You sign in with a Firefox a
 
 ## Which APK should I download?
 
-Download from **[Releases](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)**:
+Download from **[Releases](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest)**:
 
 | File | Use it for |
 |---|---|
@@ -157,8 +176,8 @@ Download from **[Releases](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/rel
 ## Build from source
 
 ```powershell
-git clone https://github.com/Floxu1/UAC-SNI-Spoofer-Android.git
-cd UAC-SNI-Spoofer-Android
+git clone https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy.git
+cd UAC-SNI-Spoofer-Android-foxy
 .\gradlew.bat :app:assembleRelease
 # -> app\build\outputs\apk\release\UAC-<version>-<abi>.apk
 ```
@@ -186,9 +205,9 @@ No. Only one engine runs at a time; switching while connected disconnects first.
 
 | | |
 |---|---|
-| 📢 Channel | [@UacSniSpoofer](https://t.me/UacSniSpoofer) |
-| 👥 Group | [@UacSniSpooferGroup](https://t.me/UacSniSpooferGroup) |
-| 🐛 Bugs | [GitHub Issues](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/issues) |
+| 📦 Repo | [ddanialb/UAC-SNI-Spoofer-Android-foxy](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy) |
+| ⬇️ Download | [Releases](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest) |
+| 🐛 Bugs | [GitHub Issues](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/issues) |
 
 ## Disclaimer
 
@@ -200,7 +219,7 @@ Connection quality depends on your carrier, network and the moment — no route 
 
 ### ⭐ Happy with the app? Support us with a star on GitHub
 
-[![Star on GitHub](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=social)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)
+[![Star on GitHub](https://img.shields.io/github/stars/ddanialb/UAC-SNI-Spoofer-Android-foxy?style=social)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy)
 
 </div>
 
@@ -213,6 +232,8 @@ Use, modification, and redistribution are permitted under the license terms, inc
 **Original Developer:** [Floxu1](https://github.com/Floxu1)
 
 **Original Project:** [UAC SNI Spoofer](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)
+
+**This build:** [UAC Foxy](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy)
 
 Third-party licenses: [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md)
 

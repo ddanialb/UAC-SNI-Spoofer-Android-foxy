@@ -6,14 +6,14 @@
 
 **پنج موتور اتصال در یک برنامه‌ی دوزبانه: Xray با کانفیگ خودکار یک‌لمسی، Tor با پل‌های WebTunnel، UAC PoW (سایفون روی وارپ)، UAC Direct و Foxy (وی‌پی‌ان فایرفاکس)**
 
-[![Release](https://img.shields.io/github/v/release/Floxu1/UAC-SNI-Spoofer-Android?display_name=tag&sort=semver&label=version&style=flat-square&color=7c3aed)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Floxu1/UAC-SNI-Spoofer-Android/total?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases)
+[![Release](https://img.shields.io/github/v/release/ddanialb/UAC-SNI-Spoofer-Android-foxy?label=version&style=flat-square&color=7c3aed)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/ddanialb/UAC-SNI-Spoofer-Android-foxy/total?style=flat-square)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases)
 ![Android](https://img.shields.io/badge/Android-7.0%2B-green?style=flat-square&logo=android&logoColor=white)
 ![targetSdk](https://img.shields.io/badge/targetSdk-35-blue?style=flat-square)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Compose-purple?style=flat-square&logo=kotlin)
-[![Stars](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=flat-square)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/stargazers)
+[![Stars](https://img.shields.io/github/stars/ddanialb/UAC-SNI-Spoofer-Android-foxy?style=flat-square)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/stargazers)
 
-**فارسی** · [English](./README.en.md) · [تلگرام](https://t.me/UacSniSpoofer) · [نسخه ویندوز](https://github.com/Floxu1/UAC-SNI-Spoofer-Windows)
+**فارسی** · [English](./README.en.md) · [دانلود](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest) · [گزارش مشکل](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/issues)
 
 </div>
 
@@ -24,6 +24,7 @@
 ## فهرست
 
 - [معرفی](#معرفی)
+- [تغییرات نسخه 1.0.0](#تغییرات-نسخه-100)
 - [تغییرات نسخه 2.1.5](#تغییرات-نسخه-215)
 - [موتور ۱ — Xray](#موتور-۱--xray)
 - [موتور ۲ — Tor](#موتور-۲--tor)
@@ -45,11 +46,21 @@
 
 | | موتور ۱ — <code>Xray</code> | موتور ۲ — <code>Tor</code> | موتور ۳ — <code>UAC PoW</code> | موتور ۴ — <code>UAC Direct</code> | موتور ۵ — <code>Foxy</code> |
 |---|---|---|---|---|---|
-| هسته | <code>Xray</code> (‏VLESS / VMess / Trojan) | <code>Tor</code> + پل‌های <code>WebTunnel</code> | <code>Aether</code> (‏Rust، ‏WARP MASQUE h2) + <code>Psiphon</code> | <code>Xray</code> بومی، بدون سرور | لبه‌های <code>Fastly</code> موزیلا با ‏HTTP/2 CONNECT |
+| هسته | <code>Xray</code> (‏VLESS / VMess / Trojan) | <code>Tor</code> + پل‌های <code>WebTunnel</code> | <code>Aether</code> (‏Rust، ‏WARP MASQUE h2) + <code>Psiphon</code> | <code>WireGuard</code> روی حامل <code>HTTP/2</code> (<code>libDirect</code>) | لبه‌های <code>Fastly</code> موزیلا با ‏HTTP/2 CONNECT |
 | نیاز به کانفیگ | ندارد (حالت خودکار)؛ کانفیگ خودتان هم کار می‌کند | ندارد | ندارد | ندارد | حساب فایرفاکس |
-| مناسب برای | سریع‌ترین استفاده‌ی روزمره | وقتی مسیرهای دیگر بسته‌اند | خطوطی که کانفیگ‌ها مدام از کار می‌افتند | سایت‌هایی که ‏TLS مستقیم را جواب می‌دهند | وقتی بقیه‌ی مسیرها بسته‌اند |
+| مناسب برای | سریع‌ترین استفاده‌ی روزمره | وقتی مسیرهای دیگر بسته‌اند | خطوطی که کانفیگ‌ها مدام از کار می‌افتند | وقتی کانفیگ‌های آماده جواب نمی‌دهند و بدون تنظیمات می‌خواهی وصل شوی | وقتی بقیه‌ی مسیرها بسته‌اند |
 
 رابط کاربری کاملاً فارسی و انگلیسی (راست‌به‌چپ و چپ‌به‌راست) است و با <code>Jetpack Compose</code> و <code>Material 3</code> ساخته شده.
+
+## تغییرات نسخه 1.0.0
+
+این نسخه همان برنامه با یک هویت مستقل است تا کنار UAC اصلی روی یک گوشی نصب شود:
+
+- **نام بسته‌ی مستقل:** <code>com.uacspoofer.foxy</code>، تا جای برنامه‌ی اصلی را نگیرد و کنارش بماند.<br>
+- **نام و آیکون تازه:** UAC Foxy، تا در لیست برنامه‌ها با UAC اصلی اشتباه گرفته نشود.<br>
+- **کلید امضای جداگانه:** امضای دو برنامه یکی نیست و نصب کنار هم کانفلیکت نمی‌کند.<br>
+- **مجوز <code>ACCESS_MOCK_LOCATION</code> حذف شد.**<br>
+- **مسیر آپدیت و پشتیبانی** روی همین مخزن تنظیم شد؛ دانلود و نصب به‌روزرسانی از داخل برنامه کار می‌کند.
 
 ## تغییرات نسخه 2.1.5
 
@@ -104,7 +115,14 @@
 
 ## موتور ۴ — UAC Direct
 
-بدون سرور و بدون کانفیگ: ترافیک مستقیم به مقصد می‌رود و ترفندهای ‏TLS همان مسیر معمولی را باز می‌کنند. مناسب سایت‌هایی که به اتصال مستقیم جواب می‌دهند.
+بدون کانفیگ و بدون حساب. هسته‌ی بومی <code>libDirect.so</code> (‏Rust) یک نشست <code>WireGuard</code> روی حامل <code>HTTP/2</code> می‌سازد و ترافیک از داخل همان عبور می‌کند.
+
+- **حامل ‏HTTP/2:** نشست ‏WireGuard داخل استریم ‏HTTP/2 جا داده می‌شود تا از دید شبکه شبیه ترافیک وب معمولی باشد.<br>
+- **اسکن محدوده و رتبه‌بندی:** محدوده‌های آی‌پی اسکن و بر اساس تأخیر رتبه‌بندی می‌شوند و سریع‌ترین مسیر انتخاب می‌شود.<br>
+- **تأیید داده:** مسیر انتخاب‌شده پیش از استفاده با ارسال داده‌ی واقعی تست می‌شود تا مسیر مرده انتخاب نشود.<br>
+- **ورودی محلی SOCKS:** هسته یک پورت ‏SOCKS محلی بالا می‌آورد و تونل به آن وصل می‌شود.<br>
+- **حافظه‌ی هویت:** هویت و تاریخچه‌ی اسکن در <code>files/direct-wireguard/</code> نگه داشته می‌شود تا هر بار از صفر شروع نشود.<br>
+- **کشور خروجی، تنظیمات و مسیر زنده‌ی خودش** را دارد، مثل دو موتور قبلی.
 
 ## موتور ۵ — Foxy
 
@@ -114,6 +132,7 @@
 - تعداد تلاش لبه، <code>PING</code> نگه‌دارنده و اتصال خودکار مجدد.<br>
 - پروکسی بالادستی، پورت <code>SOCKS</code> محلی و انتخاب حالت تونل یا پروکسی.<br>
 - کشور و شهر خروجی، دیالوگ <code>IP</code> خروجی و دفترچه‌ی مسیر زنده.
+- برای استفاده به **حساب فایرفاکس** نیاز دارد؛ اگر حساب نداری، موتورهای ۱ تا ۴ بدون حساب کار می‌کنند.
 
 ## سرعت و امکانات روزمره
 
@@ -129,7 +148,7 @@
 
 ## کدام APK را دانلود کنم؟
 
-از صفحه‌ی **[Releases](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/releases/latest)** دانلود کنید:
+از صفحه‌ی **[Releases](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest)** دانلود کنید:
 
 | فایل | مناسب برای |
 |---|---|
@@ -161,8 +180,8 @@
 </div>
 
 ```powershell
-git clone https://github.com/Floxu1/UAC-SNI-Spoofer-Android.git
-cd UAC-SNI-Spoofer-Android
+git clone https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy.git
+cd UAC-SNI-Spoofer-Android-foxy
 .\gradlew.bat :app:assembleRelease
 # -> app\build\outputs\apk\release\UAC-<version>-<abi>.apk
 ```
@@ -192,9 +211,9 @@ cd UAC-SNI-Spoofer-Android
 
 | | |
 |---|---|
-| 📢 کانال | [@UacSniSpoofer](https://t.me/UacSniSpoofer) |
-| 👥 گروه | [@UacSniSpooferGroup](https://t.me/UacSniSpooferGroup) |
-| 🐛 گزارش مشکل | [GitHub Issues](https://github.com/Floxu1/UAC-SNI-Spoofer-Android/issues) |
+| 📦 مخزن | [ddanialb/UAC-SNI-Spoofer-Android-foxy](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy) |
+| ⬇️ دانلود | [Releases](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/releases/latest) |
+| 🐛 گزارش مشکل | [GitHub Issues](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy/issues) |
 
 ## سلب مسئولیت
 
@@ -208,7 +227,7 @@ cd UAC-SNI-Spoofer-Android
 
 ### ⭐ از برنامه راضی هستی؟ با ستاره دادن در گیت‌هاب از ما حمایت کن
 
-[![Star on GitHub](https://img.shields.io/github/stars/Floxu1/UAC-SNI-Spoofer-Android?style=social)](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)
+[![Star on GitHub](https://img.shields.io/github/stars/ddanialb/UAC-SNI-Spoofer-Android-foxy?style=social)](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy)
 
 </div>
 
@@ -220,6 +239,8 @@ cd UAC-SNI-Spoofer-Android
 **توسعه‌دهنده اصلی:** [Floxu1](https://github.com/Floxu1)
 
 **پروژه اصلی:** [UAC SNI Spoofer](https://github.com/Floxu1/UAC-SNI-Spoofer-Android)
+
+**این نسخه:** [UAC Foxy](https://github.com/ddanialb/UAC-SNI-Spoofer-Android-foxy)
 
 مجوز موتورهای جانبی در [THIRD_PARTY_NOTICES.md](./THIRD_PARTY_NOTICES.md) درج شده است.
 
